@@ -32,17 +32,28 @@ class InterBoletoParser(BaseParser):
         if not nome:
             avisos.append("recebedor (Quem recebeu) não encontrado")
 
+        empresa = self._extrair_pagador(texto)
+
         return ExtractedData(
             nome_recebedor=nome,
             data_pagamento=data,
             valor=valor,
             layout=self.nome,
+            empresa_pagadora=empresa,
             avisos=avisos,
         )
 
     @staticmethod
     def _extrair_recebedor(texto: str) -> str | None:
         idx = texto.find("Quem recebeu")
+        if idx == -1:
+            return None
+        m_nome = _RE_NOME.search(texto, idx)
+        return m_nome.group(1).strip() if m_nome else None
+
+    @staticmethod
+    def _extrair_pagador(texto: str) -> str | None:
+        idx = texto.find("Quem pagou")
         if idx == -1:
             return None
         m_nome = _RE_NOME.search(texto, idx)

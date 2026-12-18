@@ -21,6 +21,7 @@ def test_extrai_campos_inter_boleto():
     assert dados.nome_recebedor == "FACILITA TECNOLOGIA S A"
     assert dados.data_pagamento == "10/07/2026"
     assert dados.valor == "3.164,95"
+    assert dados.empresa_pagadora == "AB IMOBILIARIA LTDA"
     assert dados.avisos == []
 
 

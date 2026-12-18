@@ -21,6 +21,7 @@ def test_extrai_campos_inter_pix():
     assert dados.nome_recebedor == "La Vita Gestao Ocupacional"
     assert dados.data_pagamento == "14/07/2026"
     assert dados.valor == "35,00"
+    assert dados.empresa_pagadora == "AB IMOBILIARIA LTDA"
     assert dados.avisos == []
 
 

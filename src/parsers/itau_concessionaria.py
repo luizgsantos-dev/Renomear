@@ -11,6 +11,7 @@ _RE_DATA_PAGAMENTO = re.compile(
     r"Opera[cç][aã]o efetuada em\s+(\d{2}/\d{2}/\d{4})", re.IGNORECASE
 )
 _RE_VALOR = re.compile(r"Valor do documento:?\s*R\$\s*([\d.,]+)", re.IGNORECASE)
+_RE_EMPRESA = re.compile(r"Nome:\s*(.+)", re.IGNORECASE)
 
 
 class ItauConcessionariaParser(BaseParser):
@@ -38,10 +39,14 @@ class ItauConcessionariaParser(BaseParser):
         if not valor:
             avisos.append("valor do documento não encontrado")
 
+        m_empresa = _RE_EMPRESA.search(texto)
+        empresa = m_empresa.group(1).strip() if m_empresa else None
+
         return ExtractedData(
             nome_recebedor=nome,
             data_pagamento=data,
             valor=valor,
             layout=self.nome,
+            empresa_pagadora=empresa,
             avisos=avisos,
         )

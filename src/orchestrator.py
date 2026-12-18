@@ -6,7 +6,13 @@ from pathlib import Path
 
 from . import report
 from .config import Settings
-from .naming import DESCONHECIDO, deduplicar, formatar_nome_recebedor, montar_nome
+from .naming import (
+    DESCONHECIDO,
+    deduplicar,
+    formatar_nome_recebedor,
+    identificar_empresa,
+    montar_nome,
+)
 from .parsers import ExtractedData, escolher_parser
 from .pdf_text import extrair_texto
 
@@ -31,7 +37,7 @@ def processar_arquivo(caminho: Path, cfg: Settings) -> None:
         )
 
     nome_final = montar_nome(dados.data_pagamento, dados.nome_recebedor, dados.valor)
-    pasta_destino = _pasta_destino(cfg, dados.nome_recebedor)
+    pasta_destino = _pasta_destino(cfg, dados.nome_recebedor, dados.empresa_pagadora)
     pasta_destino.mkdir(parents=True, exist_ok=True)
 
     caminho_final = deduplicar(pasta_destino / nome_final)
@@ -43,8 +49,10 @@ def processar_arquivo(caminho: Path, cfg: Settings) -> None:
     report.registrar(cfg, caminho.name, caminho_final.name, dados, status)
 
 
-def _pasta_destino(cfg: Settings, nome_recebedor: str | None) -> Path:
-    nome_pasta = formatar_nome_recebedor(nome_recebedor)
-    if nome_pasta == DESCONHECIDO:
+def _pasta_destino(
+    cfg: Settings, nome_recebedor: str | None, nome_pagador: str | None
+) -> Path:
+    if formatar_nome_recebedor(nome_recebedor) == DESCONHECIDO:
         return cfg.pasta_saida / PASTA_REVISAR
-    return cfg.pasta_saida / nome_pasta
+    nome_empresa = identificar_empresa(nome_pagador)
+    return cfg.pasta_saida / nome_empresa

@@ -15,6 +15,5 @@ tests/fixtures/exemplo_inter_concessionaria.pdf
 tests/fixtures/exemplo_inter_pix.pdf
 tests/fixtures/exemplo_itau_boleto.pdf
 tests/fixtures/exemplo_itau_concessionaria.pdf
-
-# executavel gerado por build_exe.ps1
-pacote_instalacao/RenomeadorComprovantes.exe
+pacote_instalacao/*.exe
+*.rar

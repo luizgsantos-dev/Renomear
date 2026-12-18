@@ -14,7 +14,7 @@ $ErrorActionPreference = "Stop"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $ScriptDir
 
-python -m PyInstaller --onefile --noconsole --name RenomeadorComprovantes `
+python -m PyInstaller --noconfirm --onefile --noconsole --name RenomeadorComprovantes `
     --collect-all pdfplumber --collect-all pdfminer --collect-all pypdfium2 `
     --hidden-import dotenv `
     run_watcher.py
@@ -24,4 +24,4 @@ Copy-Item -Path "dist\RenomeadorComprovantes.exe" `
 
 Write-Host ""
 Write-Host "Executavel atualizado em pacote_instalacao\RenomeadorComprovantes.exe"
-Write-Host "Copie a pasta 'pacote_instalacao' inteira para o PC novo."
+Write-Host "Copie o RenomeadorComprovantes.exe para a pasta de comprovantes do PC e de dois cliques nele."

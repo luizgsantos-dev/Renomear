@@ -7,6 +7,7 @@ from .base import BaseParser, ExtractedData
 _RE_DATA = re.compile(r"Data do Pagamento\s+(\d{2}/\d{2}/\d{4})", re.IGNORECASE)
 _RE_VALOR = re.compile(r"Valor total\s*R\$\s*([\d.,]+)", re.IGNORECASE)
 _RE_DESCRICAO = re.compile(r"Descri[cç][aã]o\s+(.+)", re.IGNORECASE)
+_RE_NOME = re.compile(r"Nome\s+(.+)", re.IGNORECASE)
 
 
 class InterConcessionariaParser(BaseParser):
@@ -37,10 +38,21 @@ class InterConcessionariaParser(BaseParser):
         if not valor:
             avisos.append("valor total não encontrado")
 
+        empresa = self._extrair_pagador(texto)
+
         return ExtractedData(
             nome_recebedor=nome,
             data_pagamento=data,
             valor=valor,
             layout=self.nome,
+            empresa_pagadora=empresa,
             avisos=avisos,
         )
+
+    @staticmethod
+    def _extrair_pagador(texto: str) -> str | None:
+        idx = texto.find("Quem pagou")
+        if idx == -1:
+            return None
+        m_nome = _RE_NOME.search(texto, idx)
+        return m_nome.group(1).strip() if m_nome else None

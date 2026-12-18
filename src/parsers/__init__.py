@@ -6,13 +6,19 @@ from .inter_concessionaria import InterConcessionariaParser
 from .inter_pix import InterPixParser
 from .itau_boleto import ItauBoletoParser
 from .itau_concessionaria import ItauConcessionariaParser
+from .itau_qrcode import ItauQrCodeParser
+from .itau_transferencia import ItauTransferenciaParser
+from .paggo_pix import PaggoPixParser
 
 PARSERS: list[BaseParser] = [
     ItauBoletoParser(),
     ItauConcessionariaParser(),
+    ItauTransferenciaParser(),
+    ItauQrCodeParser(),
     InterPixParser(),
     InterBoletoParser(),
     InterConcessionariaParser(),
+    PaggoPixParser(),
 ]
 
 

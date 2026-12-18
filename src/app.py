@@ -12,6 +12,14 @@ logger = logging.getLogger(__name__)
 
 
 def main() -> None:
+    # Dois cliques no .exe (sem argumentos) abrem o instalador/desinstalador;
+    # a inicialização automática chama o .exe com --monitorar.
+    if getattr(sys, "frozen", False) and "--monitorar" not in sys.argv[1:]:
+        from .instalador import executar
+
+        executar()
+        return
+
     cfg = carregar_configuracao()
     configurar_logging(cfg)
 

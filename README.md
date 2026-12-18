@@ -11,53 +11,55 @@ DD.MM.AAAA - RECEBEDOR EM MAIÚSCULAS - VALOR,00.pdf
 Bancos/layouts suportados hoje:
 - **Itaú** — comprovante de pagamento de boleto via Sispag (`src/parsers/itau_boleto.py`)
 - **Itaú** — comprovante de pagamento de concessionárias via Sispag, ex. contas de telefone/energia (`src/parsers/itau_concessionaria.py`)
+- **Itaú** — comprovante de transferência via Sispag (`src/parsers/itau_transferencia.py`)
+- **Itaú** — comprovante de pagamento por QR Code via Sispag (`src/parsers/itau_qrcode.py`)
 - **Banco Inter** — Pix enviado (`src/parsers/inter_pix.py`)
 - **Banco Inter** — pagamento de boleto ("Pagamento efetuado") (`src/parsers/inter_boleto.py`)
+- **Banco Inter** — pagamento de concessionárias ("Código Convênio") (`src/parsers/inter_concessionaria.py`)
+- **Paggo** — Pix enviado (`src/parsers/paggo_pix.py`)
 
 Quando um comprovante não é reconhecido, ou o recebedor não pôde ser
 identificado, ele ainda é movido e renomeado, com `DESCONHECIDO` no(s)
 campo(s) que faltou, e cai em `Renomeados\_REVISAR\` — nada fica travado na
 pasta de entrada.
 
-Existem duas formas de instalar: **pacote portátil** (recomendado para um
+Existem duas formas de instalar: **executável único** (recomendado para um
 computador que não tem Python nem PowerShell liberado — ex.: o PC do
 financeiro) ou **rodando com Python** (para esta máquina de desenvolvimento).
 
 ---
 
-## Opção 1 — Pacote portátil (`.exe`, sem instalar nada)
+## Opção 1 — Executável único (recomendado)
 
-Use esta opção em qualquer computador Windows, mesmo sem Python instalado e
-sem permissão para rodar scripts PowerShell. Tudo roda a partir da pasta
-`pacote_instalacao\`, que contém um executável standalone
-(`RenomeadorComprovantes.exe`) com Python e todas as bibliotecas já
-embutidas.
+Um só arquivo, `RenomeadorComprovantes.exe`, faz tudo: instala, monitora e
+desinstala. Não precisa de Python, PowerShell nem administrador, e não tem
+`.env` para configurar.
 
-1. Copie a pasta `pacote_instalacao\` inteira para o computador de destino
-   (pen-drive, rede, etc.) — pode deixá-la em qualquer lugar (Área de
-   Trabalho, Documentos...).
-2. Renomeie `.env.example` para `.env` e preencha `PASTA_ENTRADA` com o
-   caminho real da pasta onde os comprovantes são salvos hoje nesse
-   computador.
-3. Dê dois cliques em `instalar.bat`. Isso:
-   - cria um pequeno atalho na pasta de Inicialização do Windows
-     (`%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup`), sem
-     precisar de admin nem de PowerShell — o programa passa a iniciar
-     sozinho a cada login;
-   - já inicia o programa imediatamente, para teste.
-4. Solte um PDF de comprovante na pasta de entrada configurada e confira,
-   depois de alguns segundos, se ele aparece renomeado dentro de
-   `Renomeados\` (criada automaticamente do lado do `.exe`).
+1. Copie o `RenomeadorComprovantes.exe` para **a pasta onde os comprovantes
+   chegam** nesse computador.
+2. Dê dois cliques nele. Aparece uma janela:
+   - **Sim** = instalar: essa pasta passa a ser monitorada, o programa já
+     começa a rodar e passa a iniciar sozinho a cada login (chave `Run` do
+     registro do usuário). Qualquer instalação anterior, inclusive das
+     versões antigas, é removida antes.
+   - **Não** = desinstalar: encerra o programa e remove esta e **todas as
+     versões antigas** (atalho/`.bat` da pasta Inicializar, tarefa agendada
+     `RenomeacaoComprovantes`, chave `Run`, processos em execução). Pastas,
+     comprovantes e relatórios não são apagados.
+   - **Cancelar** = sair.
+3. Os comprovantes renomeados vão para `Renomeados\<EMPRESA>\` **dentro da
+   própria pasta**. O relatório fica em
+   `Renomeados\relatorio_processamento.xlsx` e o log em `Renomeados\_logs\`.
 
-Para desinstalar (parar de iniciar sozinho e encerrar o programa), dois
-cliques em `desinstalar.bat`.
+Para mudar a pasta monitorada, basta mover o `.exe` para a nova pasta e
+instalar de novo por lá (a instalação anterior é removida automaticamente).
 
-Instruções resumidas também estão em `pacote_instalacao\LEIAME.txt`.
+O `.exe` pronto para distribuir fica em `pacote_instalacao\RenomeadorComprovantes.exe` (instruções resumidas em `LEIAME.txt`).
 
 ### Gerar/atualizar o `.exe` (só nesta máquina de desenvolvimento)
 
-Sempre que o código em `src/` mudar, gere um `.exe` novo e recopie a pasta
-`pacote_instalacao\` para os PCs que já a usam:
+Sempre que o código em `src/` mudar, gere um `.exe` novo. Para atualizar um
+PC, desinstale, troque o `.exe` na pasta e instale de novo:
 
 ```powershell
 .\build_exe.ps1
@@ -75,10 +77,9 @@ já estão instalados.
 
 ### Configuração inicial
 
-1. Abra o arquivo `.env` (já criado a partir de `.env.example`) e preencha
-   `PASTA_ENTRADA` com o caminho real da pasta onde os comprovantes são
-   salvos hoje. O programa se recusa a iniciar enquanto esse valor contiver
-   `PREENCHER`.
+1. (Opcional) No `.env`, preencha `PASTA_ENTRADA` com a pasta a monitorar.
+   Sem isso, a pasta do projeto é usada. O `.env` só vale rodando com
+   Python: o `.exe` ignora e usa sempre a pasta onde está.
 2. (Opcional) Ajuste `PASTA_SAIDA`, `CAMINHO_RELATORIO` e `CAMINHO_LOG` se
    quiser outro destino.
 
@@ -147,13 +148,11 @@ pytest
 
 ## Solução de problemas
 
-- **(Opção 1 - pacote portátil) `instalar.bat` reclama de "PREENCHER"**:
-  o `.env` ainda tem o caminho de exemplo. Abra-o e coloque o caminho real
-  da pasta de entrada.
 - **(Opção 1) Comprovante não processa**: confira se o processo
   `RenomeadorComprovantes.exe` está rodando (Gerenciador de Tarefas). Se
-  não estiver, dê dois cliques em `instalar.bat` novamente — ele também
-  inicia o programa na hora.
+  não estiver, dê dois cliques no `.exe` e escolha **Sim** de novo — ele
+  reinstala e inicia o programa na hora. Veja também
+  `Renomeados\_logs\app.log`.
 - **(Opção 2 - Task Scheduler) A tarefa "roda" mas nada acontece**:
   confirme que `pythonw.exe` está acessível em
   `%LOCALAPPDATA%\Microsoft\WindowsApps\pythonw.exe` (Python instalado via
@@ -162,10 +161,8 @@ pytest
   `schtasks /run /tn "RenomeacaoComprovantes"` e confira `logs\app.log`. Se
   continuar sem gerar log nenhum, considere instalar o Python padrão
   (python.org) e ajustar o caminho de `pythonw.exe` em `install_task.ps1`
-  — ou simplesmente use a Opção 1 (pacote portátil), que não depende disso.
+  — ou simplesmente use a Opção 1 (executável único), que não depende disso.
 - **Comprovante caiu em `_REVISAR`**: abra `relatorio_processamento.xlsx`
   para ver qual campo não foi extraído. Geralmente indica um layout de
   banco novo, ainda sem parser, ou um comprovante onde o nome do
   recebedor não pôde ser lido.
-
-

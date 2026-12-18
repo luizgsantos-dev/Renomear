@@ -21,4 +21,5 @@ def test_extrai_campos_inter_concessionaria():
     assert dados.nome_recebedor == "VIVO MT"
     assert dados.data_pagamento == "17/07/2026"
     assert dados.valor == "39,99"
+    assert dados.empresa_pagadora == "AB IMOBILIARIA LTDA"
     assert dados.avisos == []

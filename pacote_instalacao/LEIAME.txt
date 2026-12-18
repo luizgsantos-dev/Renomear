@@ -1,28 +1,27 @@
-RENOMEADOR DE COMPROVANTES - INSTALACAO
+RENOMEADOR DE COMPROVANTES
 
-Este programa nao precisa de Python nem de nenhuma instalacao no
-computador. Basta:
+Um unico arquivo: RenomeadorComprovantes.exe. Nao precisa de Python,
+PowerShell nem senha de administrador.
 
-1. Copie esta pasta inteira para o computador (pen-drive, rede, etc.),
-   por exemplo para a Area de Trabalho ou Documentos.
+INSTALAR
+1. Copie o RenomeadorComprovantes.exe para a pasta onde os comprovantes
+   em PDF chegam nesse computador.
+2. De dois cliques nele e escolha "Sim".
+   - Essa pasta passa a ser monitorada e o programa ja comeca a rodar.
+   - Ele inicia sozinho sempre que este usuario entrar no Windows.
+   - Qualquer versao antiga instalada e removida antes.
+3. Os comprovantes renomeados vao para a pasta "Renomeados", criada dentro
+   dessa mesma pasta, separados por empresa. Os que nao forem reconhecidos
+   vao para "Renomeados\_REVISAR".
 
-2. Renomeie o arquivo ".env.example" para ".env" e abra-o com o Bloco de
-   Notas. Preencha PASTA_ENTRADA com o caminho da pasta onde os
-   comprovantes sao salvos hoje nesse computador.
+DESINSTALAR
+De dois cliques no RenomeadorComprovantes.exe e escolha "Nao".
+Isso para o programa e remove esta e todas as versoes antigas.
+Comprovantes, pasta "Renomeados" e relatorio NAO sao apagados.
 
-3. De dois cliques em "instalar.bat". Isso faz o programa iniciar
-   sozinho sempre que alguem fizer login no Windows nesse computador,
-   e ja inicia ele agora mesmo para voce testar. Nao precisa de senha
-   de administrador nem de PowerShell.
+TROCAR DE PASTA
+Mova o .exe para a nova pasta, de dois cliques e escolha "Sim".
 
-4. Para testar: coloque um PDF de comprovante na pasta de entrada
-   configurada e confira, depois de alguns segundos, se ele apareceu
-   renomeado dentro da pasta "Renomeados" (criada do lado deste
-   programa), organizada por empresa.
-
-Para desinstalar (parar de iniciar sozinho), de dois cliques em
-"desinstalar.bat".
-
-Duvidas ou comprovante que nao renomeou direito: confira o arquivo
-"relatorio_processamento.xlsx" (criado do lado deste programa) - ele
-mostra o status de cada comprovante processado.
+DUVIDAS
+Confira "Renomeados\relatorio_processamento.xlsx": mostra o status de cada
+comprovante processado. Log tecnico em "Renomeados\_logs\app.log".

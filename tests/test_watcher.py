@@ -36,7 +36,11 @@ def test_so_processa_apos_arquivo_estabilizar(tmp_path):
     executar_ciclo(cfg, pendentes)
     assert not origem.exists(), "deveria processar no 3º ciclo (2 checks estáveis)"
 
-    esperado = cfg.pasta_saida / "MIDIOGRAF PERSONALE" / "03.07.2026 - MIDIOGRAF PERSONALE - 5.580,00.pdf"
+    esperado = (
+        cfg.pasta_saida
+        / "Vivart"
+        / "03.07.2026 - MIDIOGRAF PERSONALE - 5.580,00.pdf"
+    )
     assert esperado.exists()
 
 

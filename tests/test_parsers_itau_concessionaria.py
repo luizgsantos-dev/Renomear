@@ -21,4 +21,5 @@ def test_extrai_campos_itau_concessionaria():
     assert dados.nome_recebedor == "VIVO-MT"
     assert dados.data_pagamento == "08/05/2026"
     assert dados.valor == "54,00"
+    assert dados.empresa_pagadora == "VIVART ENGENHARIA LTDA"
     assert dados.avisos == []

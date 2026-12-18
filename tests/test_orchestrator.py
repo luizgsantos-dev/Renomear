@@ -30,7 +30,11 @@ def test_processa_comprovante_conhecido_move_e_renomeia(tmp_path):
 
     processar_arquivo(origem, cfg)
 
-    esperado = cfg.pasta_saida / "MIDIOGRAF PERSONALE" / "03.07.2026 - MIDIOGRAF PERSONALE - 5.580,00.pdf"
+    esperado = (
+        cfg.pasta_saida
+        / "Vivart"
+        / "03.07.2026 - MIDIOGRAF PERSONALE - 5.580,00.pdf"
+    )
     assert esperado.exists()
     assert not origem.exists()
     assert cfg.caminho_relatorio.exists()
@@ -45,7 +49,7 @@ def test_processa_comprovante_concessionaria_organiza_por_empresa(tmp_path):
 
     processar_arquivo(origem, cfg)
 
-    esperado = cfg.pasta_saida / "VIVO-MT" / "08.05.2026 - VIVO-MT - 54,00.pdf"
+    esperado = cfg.pasta_saida / "Vivart" / "08.05.2026 - VIVO-MT - 54,00.pdf"
     assert esperado.exists()
     assert not origem.exists()
 
@@ -77,6 +81,8 @@ def test_arquivo_duplicado_recebe_sufixo(tmp_path):
         shutil.copy(FIXTURE_ITAU, origem)
         processar_arquivo(origem, cfg)
 
-    pasta_empresa = cfg.pasta_saida / "MIDIOGRAF PERSONALE"
+    pasta_empresa = cfg.pasta_saida / "Vivart"
     assert (pasta_empresa / "03.07.2026 - MIDIOGRAF PERSONALE - 5.580,00.pdf").exists()
-    assert (pasta_empresa / "03.07.2026 - MIDIOGRAF PERSONALE - 5.580,00 (2).pdf").exists()
+    assert (
+        pasta_empresa / "03.07.2026 - MIDIOGRAF PERSONALE - 5.580,00 (2).pdf"
+    ).exists()

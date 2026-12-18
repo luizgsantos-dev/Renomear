@@ -10,6 +10,7 @@ class ExtractedData:
     data_pagamento: str | None  # formato "DD/MM/AAAA"
     valor: str | None  # formato brasileiro, ex. "1.234,56"
     layout: str
+    empresa_pagadora: str | None = None
     avisos: list[str] = field(default_factory=list)
 
 
